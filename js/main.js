@@ -87,7 +87,9 @@ function calcularProgresso() {
     const caixa = cena.getBoundingClientRect();
     const percurso = caixa.height - trajetoria.offsetHeight;
     // Começa um pouco antes de grudar, para a primeira estação já aparecer
-    return percurso > 0 ? limitar((topoFixo + altura * 0.25 - caixa.top) / (percurso + altura * 0.25)) : 1;
+    return percurso > 0
+      ? limitar((topoFixo + altura * 0.25 - caixa.top) / (percurso + altura * 0.25))
+      : 1;
   }
 
   // Modo solto (celular): desenha enquanto a linha cruza a tela
@@ -155,7 +157,7 @@ if ("IntersectionObserver" in window && secoes.length) {
         if (entrada.isIntersecting) marcar(entrada.target.id);
       });
     },
-    { rootMargin: "-30% 0px -65% 0px" }
+    { rootMargin: "-30% 0px -65% 0px" },
   );
 
   secoes.forEach((secao) => vigia.observe(secao));
