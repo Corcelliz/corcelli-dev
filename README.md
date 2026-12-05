@@ -1,5 +1,11 @@
 # corcelli-dev
 
+[![CI](https://github.com/Corcelliz/corcelli-dev/actions/workflows/ci.yml/badge.svg)](https://github.com/Corcelliz/corcelli-dev/actions/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+![Node 22](https://img.shields.io/badge/node-22-339933.svg)
+
+> **English summary:** personal portfolio of Guilherme Corcelli (web development and AI automation, São Paulo, open to remote work). A static site in plain HTML, CSS and JavaScript, with no framework and no build step, hosted on Vercel. It has light/dark themes, keyboard-friendly accessibility, WebP images, Open Graph and schema.org metadata. The repository is guarded by ESLint, Prettier, HTML validation and site tests (links, metadata, `alt`, robots/sitemap) running on GitHub Actions. Live: https://corcelliportfolio.vercel.app/
+
 Portfólio de **Guilherme Corcelli**: desenvolvimento web e automação com IA, de São Paulo, aberto a trabalho remoto.
 
 **Site no ar:** https://corcelliportfolio.vercel.app/ (hospedado na Vercel)
@@ -24,7 +30,7 @@ Portfólio de **Guilherme Corcelli**: desenvolvimento web e automação com IA, 
 
 ## Tecnologias
 
-- HTML, CSS e JavaScript puros, sem framework, sem dependências e sem etapa de build.
+- HTML, CSS e JavaScript puros, sem framework e sem etapa de build. O site em si não tem dependências; o `package.json` existe só para as ferramentas de qualidade (ESLint, Prettier, html-validate).
 - Fontes **Archivo** (títulos), **Roboto** (textos) e **JetBrains Mono** (detalhes em estilo terminal), pelo Google Fonts.
 - Ícones das tecnologias do [Simple Icons](https://simpleicons.org/) (licença CC0), reunidos em um único SVG.
 - Tema claro e escuro automáticos, conforme o sistema de quem visita.
@@ -67,6 +73,26 @@ python -m http.server 5510
 ```
 
 Depois acesse http://localhost:5510.
+
+## Qualidade e testes
+
+```bash
+npm install
+npm run check   # ESLint + Prettier + html-validate + testes do site
+```
+
+| Script | O que faz |
+|---|---|
+| `npm run lint` | ESLint no JavaScript do site e dos testes |
+| `npm run format:check` | Confere a formatação com o Prettier (`npm run format` corrige) |
+| `npm run validate:html` | Valida `index.html` e `404.html` com o html-validate |
+| `npm test` | Testes do site: arquivos locais referenciados existem, metadados, `alt` nas imagens, `robots.txt` e `sitemap.xml` |
+
+O mesmo conjunto roda no **GitHub Actions** a cada push e pull request. Veja também o [CONTRIBUTING](CONTRIBUTING.md), a [política de segurança](SECURITY.md) e o [CHANGELOG](CHANGELOG.md).
+
+## Licença
+
+Código sob [licença MIT](LICENSE). A foto pessoal, os textos sobre o autor e a identidade visual **não** estão cobertos pela licença.
 
 ## Contato
 
