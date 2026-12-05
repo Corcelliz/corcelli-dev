@@ -1,0 +1,43 @@
+{
+  "name": "corcelli-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfólio de Guilherme Corcelli: desenvolvimento web e automação com IA. Site estático em HTML, CSS e JavaScript puros.",
+  "author": "Guilherme Corcelli",
+  "license": "MIT",
+  "homepage": "https://corcelliportfolio.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Corcelliz/corcelli-dev.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Corcelliz/corcelli-dev/issues"
+  },
+  "keywords": [
+    "portfolio",
+    "html",
+    "css",
+    "javascript",
+    "vercel",
+    "acessibilidade"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate:html": "html-validate index.html 404.html",
+    "test": "node --test",
+    "check": "npm run lint && npm run format:check && npm run validate:html && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.25.0",
+    "prettier": "^3.10.2"
+  }
+}

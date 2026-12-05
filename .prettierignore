@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+*.md
+*.html
+*.css
+*.svg
+*.xml
+*.txt
+assets/
